@@ -1,0 +1,16 @@
+# Everything Loki runs with in shared-prod.
+workload:
+  name: loki
+  type: http
+  image:
+    repository: us-central1-docker.pkg.dev/pf-b62b8328-mgmt/workloads/loki
+    tag: unpublished
+  replicas: 1
+  healthPath: /ready
+  disk: true
+  resources:
+    requests: {cpu: 100m, memory: 256Mi}
+    limits: {cpu: 500m, memory: 1024Mi}
+  env:
+    # The bucket that resources/sharedprd/storage.yaml asks for.
+    BUCKET: pf-b62b8328-sharedprd-observe-loki

@@ -1,0 +1,8 @@
+name: loki
+domain: observe
+runtime: http
+build:
+  # The official image with our settings. Nothing is compiled here.
+  language: none
+  version: "3.7.11"
+dependencies: []

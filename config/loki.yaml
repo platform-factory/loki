@@ -1,0 +1,28 @@
+# One process does everything. The bucket holds the logs. The disk holds what is not uploaded yet.
+target: all
+auth_enabled: true  # Every request must name an environment.
+analytics: {reporting_enabled: false}
+server: {http_listen_port: 8080}
+common:
+  path_prefix: /data
+  replication_factor: 1
+  instance_addr: 127.0.0.1
+  ring: {kvstore: {store: inmemory}}
+ingester:
+  # Upload everything before a normal stop. Without this, a restart can lose lines: Loki numbers each program's
+  # lines again after an upload, and then takes new lines on the disk for ones it already has.
+  wal: {flush_on_shutdown: true}
+schema_config:
+  configs:
+    - from: "2026-12-01"
+      store: tsdb
+      object_store: gcs
+      schema: v13
+      index: {prefix: index_, period: 24h}
+storage_config:
+  gcs: {bucket_name: ${BUCKET}}
+compactor:
+  retention_enabled: true
+  delete_request_store: gcs
+limits_config:
+  retention_period: 720h  # 30 days
