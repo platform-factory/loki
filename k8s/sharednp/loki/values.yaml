@@ -4,7 +4,7 @@ workload:
   type: http
   image:
     repository: us-central1-docker.pkg.dev/pf-b62b8328-mgmt/workloads/loki
-    tag: unpublished
+    tag: d762866af75e-20261231T074525Z
   replicas: 1
   healthPath: /ready
   disk: true
