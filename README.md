@@ -33,7 +33,7 @@ A merge to `main` builds the image, scans it, tests it and uploads it. The run's
 | [shared-nonprod](k8s/sharednp/loki/) | Put the tag in `k8s/sharednp/loki/values.yaml` by pull request. |
 | [shared-prod](k8s/sharedprd/loki/) | Once shared-nonprod runs well, copy its `tag:` line to `k8s/sharedprd/loki/values.yaml` by pull request. |
 
-To roll back, put the earlier tag back. Loki runs as one copy, because its disk can only be used by one, so it is away for a short time during each release. The collector keeps the logs and sends them again.
+To roll back, put the earlier tag back. Loki runs as one copy, because its disk can only be used by one, so it is away for a short time during each release. The collector keeps trying for about five minutes, so nothing is lost if the new copy is ready by then.
 
 The scan stops a release for a serious finding. The ones we accept for now are in [platform-workflows](https://github.com/platform-factory/platform-workflows/blob/main/scan-exceptions/loki.json), each with a reason. An entry for something not fixed yet ends within 30 days, so a release after that needs the list to be looked at again.
 
