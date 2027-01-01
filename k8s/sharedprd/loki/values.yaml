@@ -5,6 +5,7 @@ workload:
   image:
     repository: us-central1-docker.pkg.dev/pf-b62b8328-mgmt/workloads/loki
     tag: d762866af75e-20261231T074525Z
+    digest: sha256:4b3e53dca632b802655032369f7e8ace490568899df15b3fc35fc4135faf781c
   replicas: 1
   healthPath: /ready
   disk: true
